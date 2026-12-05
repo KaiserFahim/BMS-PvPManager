@@ -1,0 +1,341 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>me.chancesd.pvpmanager</groupId>
+		<artifactId>pvpmanager-parent</artifactId>
+		<version>${revision}</version>
+	</parent>
+
+	<artifactId>pvpmanager</artifactId>
+	<packaging>jar</packaging>
+
+	<name>PvPManager</name>
+	<description>A powerful plugin to manage various PvP combat features</description>
+	<url>https://github.com/ChanceSD/PvPManager</url>
+
+	<properties>
+		<config.version>207</config.version>
+		<database.version>1</database.version>
+		<argLine/>
+	</properties>
+
+	<repositories>
+		<!-- SpigotMC -->
+		<repository>
+			<id>spigot-repo</id>
+			<url>https://hub.spigotmc.org/nexus/content/groups/public/</url>
+		</repository>
+
+		<!-- Vault / Essentials / TAB -->
+		<repository>
+			<id>jitpack.io</id>
+			<url>https://jitpack.io</url>
+		</repository>
+
+		<!-- PlaceholderAPI -->
+		<repository>
+			<id>placeholderapi</id>
+			<url>
+				https://repo.extendedclip.com/content/repositories/placeholderapi/</url>
+		</repository>
+
+		<!-- WorldGuard -->
+		<repository>
+			<id>sk89q-repo</id>
+			<url>https://maven.enginehub.org/repo/</url>
+		</repository>
+
+		<!-- SimpleClans -->
+		<repository>
+			<id>roinujnosde-repo</id>
+			<url>https://repo.roinujnosde.me/releases/</url>
+		</repository>
+
+		<!-- LibsDisguises -->
+		<repository>
+			<id>libsdisguises-public</id>
+			<url>https://mvn.lib.co.nz/public/</url>
+		</repository>
+
+		<repository>
+			<id>codemc-repo</id>
+			<url>https://repo.codemc.org/repository/maven-public</url>
+		</repository>
+
+		<!-- Towny -->
+		<repository>
+			<id>glaremasters repo</id>
+			<url>https://repo.glaremasters.me/repository/towny/</url>
+		</repository>
+
+		<!-- william278 (Husk) -->
+		<repository>
+			<id>william278.net</id>
+			<url>https://repo.william278.net/releases</url>
+		</repository>
+
+	</repositories>
+
+	<build>
+		<finalName>${project.name}</finalName>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>true</filtering>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>properties</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.5.5</version>
+				<configuration>
+					<includes>
+						<include>**/*InstanceCreator.java</include>
+					</includes>
+					<argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<version>3.6.2</version>
+				<configuration>
+					<createDependencyReducedPom>false</createDependencyReducedPom>
+					<minimizeJar>true</minimizeJar>
+					<relocations>
+						<relocation>
+							<pattern>me.chancesd.sdutils</pattern>
+							<shadedPattern>me.chancesd.pvpmanager.sdutils</shadedPattern>
+						</relocation>
+					</relocations>
+					<transformers>
+						<!-- Avoid overlapping MANIFEST.MF file -->
+						<transformer
+							implementation="org.apache.maven.plugins.shade.resource.DontIncludeResourceTransformer">
+							<resource>MANIFEST.MF</resource>
+						</transformer>
+					</transformers>
+				</configuration>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>shade</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<!-- Spigot API -->
+		<dependency>
+			<groupId>org.spigotmc</groupId>
+			<artifactId>spigot-api</artifactId>
+			<version>1.21.11-R0.1-SNAPSHOT</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>io.papermc.paper</groupId>
+			<artifactId>paper-api</artifactId>
+			<version>1.21.11-R0.1-SNAPSHOT</version>
+			<scope>provided</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>*</groupId>
+					<artifactId>*</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+		<!-- SimpleClans -->
+		<dependency>
+			<groupId>net.sacredlabyrinth.phaed.simpleclans</groupId>
+			<artifactId>SimpleClans</artifactId>
+			<version>2.19.2</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- Essentials -->
+		<dependency>
+			<groupId>com.github.EssentialsX.Essentials</groupId>
+			<artifactId>EssentialsX</artifactId>
+			<version>2.20.0</version>
+			<scope>provided</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>*</groupId>
+					<artifactId>*</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+		<!-- PlaceHolderAPI -->
+		<dependency>
+			<groupId>me.clip</groupId>
+			<artifactId>placeholderapi</artifactId>
+			<version>2.12.2</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- Vault -->
+		<dependency>
+			<groupId>com.github.MilkBowl</groupId>
+			<artifactId>VaultAPI</artifactId>
+			<version>1.7.1</version>
+			<scope>provided</scope>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- WorldGuard -->
+		<dependency>
+			<groupId>com.sk89q.worldguard</groupId>
+			<artifactId>worldguard-bukkit</artifactId>
+			<version>7.0.16-SNAPSHOT</version>
+			<scope>provided</scope>
+			<optional>true</optional>
+			<exclusions>
+				<exclusion>
+					<groupId>org.antlr</groupId>
+					<artifactId>antlr4</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.spigotmc</groupId>
+					<artifactId>spigot-api</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>org.yaml</groupId>
+					<artifactId>snakeyaml</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>com.google.guava</groupId>
+					<artifactId>guava</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+		<!-- TAB -->
+		<dependency>
+  		  	<groupId>com.github.NEZNAMY</groupId>
+  			<artifactId>TAB-API</artifactId>
+  		  	<version>5.5.0</version>
+   		 	<scope>provided</scope>
+		</dependency>
+
+		<!-- Towny -->
+		<dependency>
+			<groupId>com.palmergames.bukkit.towny</groupId>
+			<artifactId>towny</artifactId>
+			<version>0.102.0.7</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- HuskClaims -->
+		<dependency>
+			<groupId>net.william278.huskclaims</groupId>
+			<artifactId>huskclaims-bukkit</artifactId>
+			<version>1.5.10</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- HuskTowns -->
+		<dependency>
+			<groupId>net.william278.husktowns</groupId>
+			<artifactId>husktowns-bukkit</artifactId>
+			<version>3.1.4</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- LibsDisguises -->
+		<dependency>
+			<groupId>me.libraryaddict.disguises</groupId>
+			<artifactId>libsdisguises</artifactId>
+			<version>11.0.0</version>
+			<scope>provided</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>*</groupId>
+					<artifactId>*</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+		<!-- KingdomsX -->
+		<dependency>
+			<groupId>com.github.cryptomorin</groupId>
+			<artifactId>kingdoms</artifactId>
+			<version>1.16.8.1.1</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- GriefPrevention -->
+		<dependency>
+			<groupId>com.github.TechFortress</groupId>
+			<artifactId>GriefPrevention</artifactId>
+			<version>16.18.4</version>
+			<scope>provided</scope>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Unit Tests -->
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>6.0.3</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.platform</groupId>
+			<artifactId>junit-platform-suite</artifactId>
+			<version>6.0.3</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-core</artifactId>
+			<version>5.23.0</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.zaxxer</groupId>
+			<artifactId>HikariCP</artifactId>
+			<version>7.0.2</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.xerial</groupId>
+			<artifactId>sqlite-jdbc</artifactId>
+			<version>3.51.3.0</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+			<version>2.25.3</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Internal -->
+		<dependency>
+			<groupId>me.chancesd.sdutils</groupId>
+			<artifactId>sdutils</artifactId>
+			<version>1.4-SNAPSHOT</version>
+		</dependency>
+	</dependencies>
+</project>

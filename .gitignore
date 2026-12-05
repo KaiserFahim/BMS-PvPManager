@@ -1,0 +1,15 @@
+bin
+target
+build
+NCUtils
+.gradle
+.idea
+.vscode
+.settings
+.project
+.classpath
+.flattened-pom.xml
+*.jar
+*.iml
+*.bat
+*.sh
